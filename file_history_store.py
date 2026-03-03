@@ -3,7 +3,7 @@ import json
 from typing import Sequence
 
 from langchain_core.chat_history import BaseChatMessageHistory
-from langchain_core.messages import BaseMessage, message_to_dict
+from langchain_core.messages import BaseMessage, message_to_dict, messages_from_dict
 
 
 def get_history(session_id):
@@ -15,7 +15,8 @@ class FileChatMessageHistory(BaseChatMessageHistory):
         self.storage_path = storage_path
         self.file_path = os.path.join(self.storage_path, self.session_id)
 
-        # 为什么要传os.path.dirname()？
+        # os.path.dirname()切分最后/及之后内容，例如
+        # e:/test -> e:
         os.makedirs(os.path.dirname(self.file_path), exist_ok=True)
 
     def add_messages(self, messages: Sequence[BaseMessage]) -> None:
