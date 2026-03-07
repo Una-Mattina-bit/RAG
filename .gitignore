@@ -1,0 +1,63 @@
+# --- 1. Python 编译与临时文件 ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- 2. 虚拟环境 (Anaconda/Venv) ---
+# 你在 PyCharm 中使用的 test 环境或本地 venv
+.venv
+venv/
+ENV/
+env.bak/
+venv.bak/
+# 如果你使用的是 Conda 导出环境
+.conda/
+
+# --- 3. IDE 与编辑器配置文件 ---
+# 过滤 PyCharm 的本地设置
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- 4. AI 项目特有（数据与权重） ---
+# 过滤向量数据库缓存（如 Agent 项目中的 ChromaDB）
+chroma_db/
+# 过滤本地日志
+logs/
+*.log
+# 过滤模型权重（针对 BirdCLEF 2025 项目）
+*.pth
+*.h5
+*.model
+*.weights
+checkpoint/
+
+# --- 5. 安全性（环境变量） ---
+# 绝对不要把包含 API Key 的文件传上去
+.env
+auth.json
+secrets.yaml
+
+# --- 6. 临时/测试数据 ---
+temp/
+test_output/
+*.text
